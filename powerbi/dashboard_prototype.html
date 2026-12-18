@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Performance Analytics Dashboard</title>
+  <style>
+    :root { --navy:#091a3a; --blue:#123b73; --cyan:#55a7ca; --pale:#bfe6ef; --panel:#dcebf3; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef3f7; font-family:"Segoe UI",Arial,sans-serif; color:#17233a; }
+    .top { height:68px; background:var(--navy); color:white; display:flex; align-items:center; padding:0 18px; gap:18px; }
+    .top h1 { margin:0; font-size:24px; width:270px; }
+    .tabs { display:flex; gap:8px; flex:1; }
+    .tab { background:#fff; color:#17233a; border:0; border-radius:22px; height:38px; padding:0 34px; font-weight:700; }
+    .layout { display:grid; grid-template-columns:180px 1fr; min-height:calc(100vh - 68px); }
+    .filters { background:#1b315e; color:white; padding:12px 14px; border-radius:0 18px 18px 0; }
+    .filters h2 { background:#edf7ff; color:#17233a; text-align:center; margin:0 0 12px; padding:8px; border-radius:16px; }
+    .filter { margin:12px 0; }
+    .filter label { display:block; font-weight:700; font-size:13px; margin-bottom:5px; }
+    .filter select { width:100%; height:30px; border:0; background:#eef5fa; color:#17233a; }
+    .clear { width:100%; margin-top:18px; border:2px solid white; background:transparent; color:white; border-radius:18px; height:34px; font-weight:700; }
+    .main { padding:18px; background:#fff; }
+    .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+    .kpi { min-height:110px; background:linear-gradient(145deg,#183f78,#091a3a); color:white; border-radius:12px; text-align:center; padding:14px 8px; }
+    .kpi h3 { font-size:14px; margin:0 0 14px; }
+    .kpi strong { font-size:32px; }
+    .kpi small { display:block; margin-top:10px; color:#d9eaf5; }
+    .charts { display:grid; grid-template-columns:2fr 1fr; gap:10px; margin-top:16px; }
+    .card { background:white; border:1px solid #d6e1ea; min-height:250px; border-radius:5px; padding:8px 12px; }
+    .card h3 { text-align:center; font-size:15px; color:#4d5d73; border-bottom:1px solid #88c3dc; margin:0 0 10px; padding-bottom:6px; }
+    .bars { height:195px; display:flex; align-items:flex-end; gap:13px; justify-content:space-around; border-bottom:1px solid #bbb; }
+    .bar-wrap { width:10%; text-align:center; font-size:12px; }
+    .bar { background:linear-gradient(90deg,#1f72aa,#58aacb); color:white; display:flex; justify-content:center; align-items:flex-start; padding-top:3px; }
+    .bar-label { margin-top:5px; }
+    .donut { width:180px;height:180px;border-radius:50%;background:conic-gradient(#123b73 0 58.48%,#55a7ca 58.48% 100%);margin:25px auto;position:relative;}
+    .donut:after { content:"58.48% Pass"; display:grid; place-items:center; width:76px; height:76px; border-radius:50%; background:white; position:absolute; inset:52px; font-weight:700; }
+    .bottom { display:grid; grid-template-columns:1.2fr 1fr; gap:10px; margin-top:10px; }
+    .line { height:190px; position:relative; border-bottom:1px solid #777; background:linear-gradient(to top,#eef8fb,#fff); }
+    .line svg { width:100%; height:100%; }
+    .tree { display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:58px; gap:2px; }
+    .tree div { background:#123b73; color:white; display:flex; align-items:center; padding:5px; font-size:12px; }
+    .tree div:nth-child(3n+2){background:#1e5794}.tree div:nth-child(3n){background:#2d74aa}
+    .notice { grid-column:1/-1; background:#fff7d6; border-left:4px solid #d9a800; padding:8px 12px; font-size:12px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <h1>Student Performance Analysis</h1>
+    <div class="tabs"><button class="tab">Academic Overview</button><button class="tab">Student &amp; Subject Insights</button><button class="tab">Performance Analytics</button></div>
+  </header>
+  <div class="layout">
+    <aside class="filters">
+      <h2>FILTERS</h2>
+      <div class="filter"><label>Data Source</label><select><option>Public UCI</option><option>Synthetic Attendance</option></select></div>
+      <div class="filter"><label>Period</label><select><option>All</option><option>G1</option><option>G2</option><option>G3</option></select></div>
+      <div class="filter"><label>Demo Grade</label><select><option>All</option><option>Excellent</option><option>Good</option><option>Pass</option><option>Needs Support</option></select></div>
+      <div class="filter"><label>Attendance</label><select><option>All Synthetic</option><option>&lt;75%</option><option>75-84.9%</option><option>&gt;=85%</option></select></div>
+      <button class="clear">Clear All</button>
+    </aside>
+    <main class="main">
+      <section class="kpis">
+        <div class="kpi"><h3>Total Students</h3><strong>395</strong><small>Public UCI records</small></div>
+        <div class="kpi"><h3>Average Marks</h3><strong>10.68</strong><small>Out of 20</small></div>
+        <div class="kpi"><h3>Pass Rate</h3><strong>58.48%</strong><small>G1-G3 average >=10</small></div>
+        <div class="kpi"><h3>Most Common Grade</h3><strong>Needs Support</strong><small>Demonstration grade</small></div>
+        <div class="kpi"><h3>Average Attendance</h3><strong>82.07%</strong><small>Synthetic only</small></div>
+      </section>
+      <section class="charts">
+        <div class="card"><h3>Average Marks by Period (Public UCI)</h3><div class="bars">
+          <div class="bar-wrap"><div class="bar" style="height:54%">10.91</div><div class="bar-label">G1</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:54%">10.71</div><div class="bar-label">G2</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:52%">10.42</div><div class="bar-label">G3</div></div>
+        </div></div>
+        <div class="card"><h3>Pass vs Fail (Public UCI)</h3><div class="donut"></div></div>
+      </section>
+      <section class="bottom">
+        <div class="card"><h3>Average Marks by Period</h3><div class="line">
+          <svg viewBox="0 0 600 190" preserveAspectRatio="none"><polyline fill="none" stroke="#55a7ca" stroke-width="4" points="25,82 300,90 575,104"/><circle cx="25" cy="82" r="5" fill="#123b73"/><circle cx="300" cy="90" r="5" fill="#123b73"/><circle cx="575" cy="104" r="5" fill="#123b73"/></svg>
+        </div></div>
+        <div class="card"><h3>Grade/Support Treemap</h3><div class="tree">
+          <div>Needs Support</div><div>Satisfactory</div><div>Pass</div><div>Good</div><div>Excellent</div><div>Missing</div>
+        </div></div>
+        <div class="notice">Public UCI performance and synthetic attendance are separate datasets. No public record is linked to synthetic attendance. This prototype uses actual project calculations where shown.</div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
